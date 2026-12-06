@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>권승민 포트폴리오</title>
+<meta name="description" content="AI 서비스 개발자 권승민. 생성형 AI를 실제 서비스로 만들고, 출시 뒤 장애 대응까지 직접 합니다.">
+<meta property="og:title" content="권승민 포트폴리오">
+<meta property="og:description" content="AI 서비스 개발자 권승민의 프로젝트: 오늘의 영수증, Signal Catch, LLM 검증 파이프라인 외">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f5f5f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='25' font-family='Arial' font-size='22' fill='%23ecca55' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css">
+<style>
+/* VOICE occasion: a gallery poster for one engineer, quiet paper and one loud name
+   IDEA a club flyer set in a stretched grotesque, laid out like a type designer's index card
+   PICTURE the stretched KWONSEUNGMIN cropped at the fold; each project as a printed one-ink drawing
+   COLOUR paper #f5f5f2, white, black, mustard #ecca55 (mint option)
+   TYPE Archivo condensed, stretched tall (display) + Tenor Sans (small latin) + Wanted Sans (Korean)
+   LAYOUT laptop: Oliver-style sparse grid, horizontal pinned gallery; phone: name in two lines, cards stack */
+:root{color-scheme:light;--bg:#f5f5f2;--paper:#fff;--ink:#000;--mute:#7b7a74;--rule:#e2e1dc;--stone:#ecebe6;--band:#ecca55;--bmute:#5c5120}
+:root[data-band=mint]{--band:#a6dcc9;--bmute:#365a4d}
+:root[data-band=white]{--band:#f3f2ee;--bmute:#6b6a65}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.7 "Wanted Sans Variable","Wanted Sans",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.lt{font-family:"Tenor Sans","Optima","Candara",sans-serif;letter-spacing:.01em}
+.nm text{font-family:Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62,"wght" 100;font-weight:100;fill:var(--ink)}
+.pk .nm text,.ng .nm text{font-variation-settings:"wdth" 62,"wght" 380;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.intro{position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--bg);display:none;grid-template-rows:auto 1fr auto;padding:24px max(2.6vw,16px)}
+.intro.on{display:grid}
+.intro .it{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase}
+.intro .ic{align-self:end;overflow:hidden;height:clamp(150px,26vw,380px);display:flex;align-items:flex-end}
+.intro .ic span{display:inline-block;font:100 clamp(80px,14vw,210px)/.8 Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62,"wght" 100;transform:scaleY(1.85);transform-origin:bottom left;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.intro .ib{height:1px;background:#333;margin-top:18px}
+.intro .ib i{display:block;height:100%;background:var(--bg);transform-origin:left;transform:scaleX(0)}
+</style>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="it lt"><span>Kwon Seungmin</span><span>Portfolio 2026</span></div>
+  <div class="ic"><span id="icount">000</span></div>
+  <div class="ib"><i id="ibar"></i></div>
+</div>
+
+<style>
+.hero{background:var(--bg);height:100svh;min-height:600px;display:grid;grid-template-rows:auto 1fr auto auto;padding:24px max(2.6vw,16px) 0;overflow:hidden;position:relative}
+.hgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px}
+.htop{font-size:12px;line-height:1.35;text-transform:uppercase}
+.htop .clk{grid-column:1/4;align-self:start;display:flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.htop .clk i{width:6px;height:6px;border-radius:50%;background:var(--ink);animation:blink 2s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.htop .av{grid-column:6/10}
+.htop nav{grid-column:11/13;display:grid;justify-self:start}
+.htop nav a{text-decoration:none}
+.htop nav a:hover{text-decoration:line-through}
+.hq{grid-column:1/4;align-self:center;display:flex;gap:56px;font-size:13px;line-height:1.25;margin:0;transform:translateY(-6vh)}
+.hs{grid-column:6/11;align-self:end;margin:0 0 6vh;font-size:clamp(18px,1.6vw,24px);line-height:1.3;letter-spacing:-.005em;font-weight:400}
+.hs .ko{display:block;font:600 clamp(22px,2.1vw,32px)/1.25 "Wanted Sans Variable","Wanted Sans",sans-serif;letter-spacing:-.03em;margin-bottom:14px}
+.hname{margin:0 calc(-1*max(2.6vw,16px));padding:0 max(2.6vw,16px)}
+.nm{display:block;width:100%;overflow:hidden}
+@media(max-width:760px){.htop .clk{grid-column:1/8}.htop .av{display:none}.htop nav{grid-column:9/13;justify-self:end}.hq{grid-column:1/13;transform:none;align-self:end;margin-bottom:24px}.hs{grid-column:1/13;margin-bottom:20px}.hs br{display:none}}
+</style>
+<header class="hero" id="top">
+  <div class="hgrid htop lt">
+    <span class="clk"><span>Seoul</span><span id="clk">--:--</span><i aria-hidden="true"></i></span>
+    <span class="av">Available from Feb 2027</span>
+    <nav aria-label="주요 메뉴"><a href="#work">Work</a><a href="#about">About</a><a href="https://github.com/tmdals9027">GitHub</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="hgrid" style="align-content:stretch">
+    <p class="hq lt"><span>“</span><span>Trust the logs,<br>not the deploy<br>button.</span></p>
+    <p class="hs lt"><b class="ko">AI 서비스 개발자, 권승민</b>Seoul-based developer who turns generative AI<br>into shipped products, and stays on call<br>for them after launch.</p>
+  </div>
+  <div class="hname"><svg class="nm" id="nmTop" role="img" aria-label="KWON SEUNGMIN" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax meet"><text x="0" y="300" font-size="300" textLength="1000" lengthAdjust="spacingAndGlyphs">KWONSEUNGMIN</text></svg></div>
+</header>
+
+<style>
+.bar{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:flex-end;padding:14px max(2.6vw,16px);font-size:12px;text-transform:uppercase;opacity:0;transform:translateY(-14px);pointer-events:none;transition:opacity .8s,transform .8s;mix-blend-mode:normal}
+.bar.on{opacity:1;transform:none;pointer-events:auto}
+.bar nav{display:flex;gap:26px;padding:9px 16px;background:rgb(255 255 255/.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:99px}
+.bar a{text-decoration:none}
+.bar a:hover{text-decoration:line-through}
+.sign{overflow:hidden;height:100svh;min-height:560px;display:grid;grid-template-rows:1fr auto;padding:80px 0 22px;background:var(--paper)}
+.sigwrap{align-self:center}
+.sig{display:block;width:min(1180px,108vw);margin-left:-4vw}
+.sig .ink{fill:var(--ink)}
+.sig .lead-in{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.who{padding:0 max(5vw,16px);margin-top:4px}
+.who h1{font-size:clamp(19px,1.8vw,23px);font-weight:500;margin:0;letter-spacing:-.015em}
+.who p{margin:2px 0 0;color:var(--mute);font-size:clamp(17px,1.6vw,20px)}
+.sfoot{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;padding:0 max(2.6vw,16px);font-size:12px;text-transform:uppercase}
+.sfoot .r{justify-self:end;display:flex;gap:20px;color:var(--mute)}
+.sfoot a{text-decoration:none}
+.sfoot .n{color:var(--mute);margin-right:14px}
+@media(max-width:600px){.sfoot{grid-template-columns:1fr auto}.sfoot .r{display:none}}
+</style>
+<div class="bar lt" id="bar"><nav aria-label="상단 메뉴"><a href="#work">Work</a><a href="#about">About</a><a href="https://github.com/tmdals9027">GitHub</a><a href="#contact">Contact</a></nav></div>
+<section class="sign" id="sign">
+  <div class="sigwrap">
+    <svg class="sig" id="sig" viewBox="-300 -30 1660 360" role="img" aria-label="권승민 서명">
+      <defs><mask id="sigm" maskUnits="userSpaceOnUse" x="-300" y="-30" width="1660" height="360"><rect id="sigr" x="-300" y="-30" width="1660" height="360" fill="#fff"/></mask></defs>
+      <path class="lead-in" id="lead" d="M-300 214H22"/>
+      <path class="ink" mask="url(#sigm)" d="M84.5 174.3L84.5 174.3Q78.3 165.9 68.4 151.1L68.4 151.1Q0 144.4 0 122.5L0 122.5Q0 117.6 5.1 114.5Q10.1 111.3 20.5 111.3L20.5 111.3Q46.5 111.3 72.3 144.4L72.3 144.4Q98.3 147.0 131.3 147.0L131.3 147.0L134.2 147.0Q167.4 126.9 196.0 106.7L196.0 106.7Q207.7 85.3 216.3 71.4Q224.9 57.5 237.1 42.4L237.1 42.4Q261.3 11.8 288.1 11.8L288.1 11.8Q295.1 11.8 295.1 18L295.1 18Q295.1 33.1 270.1 57.5Q245.2 82.0 203.8 110.0L203.8 110.0Q191.4 134.0 185.1 144.9L185.1 144.9Q221.5 142.0 237.6 136.0L237.6 136.0L238.4 136.0Q239.5 136.0 239.5 137.5Q239.5 138.9 237.6 141.5L237.6 141.5Q218.1 147.5 181.5 150.9L181.5 150.9Q167.4 175.0 154.3 188.4Q141.2 201.8 127.9 201.8L127.9 201.8Q106.6 201.8 87.6 178.2L87.6 178.2Q50.4 196.9 21.8 206.8L21.8 206.8Q17.9 208.1 12.9 208.1Q7.8 208.1 7.8 204.2L7.8 204.2Q7.8 202.1 9.9 200.4Q12.0 198.7 15.3 198.7L15.3 198.7Q36.1 198.7 84.5 174.3ZM134.2 153.5L134.2 153.5Q114.4 164.6 95.2 174.5L95.2 174.5Q112.6 196.1 126.9 196.1L126.9 196.1Q137.5 196.1 148.1 184.7Q158.6 173.2 171.3 151.6L171.3 151.6Q155.5 152.9 134.2 153.5ZM280.8 18L280.8 18Q262.9 18 244.7 41.9L244.7 41.9Q229.6 62.2 211.6 95.5L211.6 95.5Q244.4 71.3 264.2 51.4Q283.9 31.5 283.9 20.6L283.9 20.6Q283.9 18 280.8 18ZM12.5 121.5L12.5 121.5Q12.5 136.3 62.7 143.1L62.7 143.1Q42.4 116.0 21.8 116.0L21.8 116.0Q12.5 116.0 12.5 121.5ZM92.0 170.6L92.0 170.6Q108.2 162.0 123.0 153.5L123.0 153.5L121.9 153.5Q99.3 153.5 78.3 151.9L78.3 151.9Q88.1 165.7 92.0 170.6ZM189.0 119.9L189.0 119.9Q175.0 129.3 145.3 147.0L145.3 147.0Q165.4 146.4 174.7 145.7L174.7 145.7Q179.7 137.1 189.0 119.9ZM295.1 162.3L301.6 156.8Q303.4 155.5 305.0 155.5Q306.5 155.5 306.5 157.4L306.5 157.4L306.5 157.9Q279.5 180.2 261.6 191.4Q243.6 202.6 229.1 202.6L229.1 202.6Q217.4 202.6 217.4 191.2L217.4 191.2Q217.4 174.3 234.5 156.4Q251.7 138.6 263.4 138.6L263.4 138.6Q269.9 138.6 269.9 145.9L269.9 145.9Q268.6 160.2 228.8 184.4L228.8 184.4L228.8 187Q228.8 195.6 237.8 195.6Q246.7 195.6 257.1 189.6L257.1 189.6Q277.4 177.6 295.1 162.3L295.1 162.3ZM256.6 146.7L256.6 146.7Q250.9 146.7 241.9 156.3Q233.0 165.9 229.8 178.2L229.8 178.2Q242.3 170.6 250.9 162.2Q259.5 153.7 259.5 150.2Q259.5 146.7 256.6 146.7ZM307.1 196.6L307.1 196.6Q307.1 192.7 310.8 186.5Q314.6 180.2 314.9 179.2Q315.1 178.2 314.3 178.2Q313.6 178.2 312.1 179.6Q310.7 181.0 296.3 190.5Q281.8 200 276.4 200L276.4 200Q272.7 200 272.7 195.3Q272.7 190.6 287.3 171.1Q301.9 151.6 307.8 151.6L307.8 151.6Q309.1 151.6 310.3 152.8Q311.5 154.0 311.5 154.6Q311.5 155.3 298.1 170.6Q284.7 186.0 284.7 190.4L284.7 190.4Q284.7 191.4 285.7 191.4L285.7 191.4Q290.7 191.4 307.1 178.2Q323.4 164.9 330.3 157.6Q337.2 150.3 341.1 150.3Q345.0 150.3 345.0 153.7L345.0 153.7Q345.0 155.8 343.5 157.9Q341.9 160.0 337.6 165.3Q333.3 170.6 329.7 175.3L329.7 175.3Q319.5 188.3 319.5 191.6Q319.5 194.8 322.3 194.8Q325 194.8 335.7 187.5L335.7 187.5Q355.4 174.5 371.8 161.3L371.8 161.3L377.5 156.6Q379.3 155.3 380.6 155.3Q381.9 155.3 381.9 156.8L381.9 156.8L381.9 157.6Q383.0 157.6 368.0 169.1Q353.1 180.5 336.1 191.9Q319.0 203.4 314.6 203.4L314.6 203.4Q307.1 203.4 307.1 196.6ZM482.6 156.8L482.6 157.6Q427.7 203.4 414.7 203.4L414.7 203.4Q407.2 203.4 407.2 197.1Q407.2 190.9 412.8 182.3Q418.3 173.7 423.9 167.1Q429.5 160.5 429.5 159.2Q429.5 157.9 428.7 157.9L428.7 157.9Q404.6 174 400.0 177.6Q395.5 181.3 385.2 189.6Q374.9 197.9 371.8 200Q368.7 202.1 365.0 202.1L365.0 202.1Q361.4 202.1 361.4 199.0L361.4 199.0Q361.4 195.3 376.0 176.1L376.0 176.1Q390 156.8 390 154.5L390 154.5Q390 154.0 389.1 154.0Q388.2 154.0 366.6 169.8L366.6 169.8L365.6 165.9Q384.0 151.1 390.5 147.0Q397.0 142.8 401.1 142.8Q405.1 142.8 405.1 146.7L405.1 146.7Q405.1 149.3 390.4 167.9Q375.7 186.5 375.7 187.9Q375.7 189.3 376.6 189.3Q377.5 189.3 406.3 168.4Q435.0 147.5 441.2 147.5L441.2 147.5Q443.0 147.5 444.7 148.9Q446.4 150.3 446.4 151.6L446.4 151.6Q446.4 154.8 432.6 172.3Q418.9 189.9 418.9 192.2Q418.9 194.5 422.1 194.5Q425.4 194.5 436.0 187.5L436.0 187.5Q455.5 174.8 471.9 161.3L471.9 161.3L477.6 156.6Q479.4 155.3 481 155.3Q482.6 155.3 482.6 156.8L482.6 156.8ZM548.6 162.0L554.6 156.8Q556.4 155.5 558.0 155.5Q559.5 155.5 559.5 157.4L559.5 157.4L559.5 157.9Q534.3 178.7 520 188.0L520 188.0L468 221.8L451.9 244.5Q414.4 295.7 414.4 299.6L414.4 299.6Q410.3 308.7 406.4 308.7L406.4 308.7Q401.4 308.7 401.4 302.2Q401.4 295.7 407.8 284.8Q414.2 273.8 420.4 267.1L420.4 267.1L445.1 241.1Q448.2 236.1 457.9 222.9Q467.5 209.6 470.6 205.2L470.6 205.2L481.8 188.6L482.3 187.5Q482.3 187 481.8 187L481.8 187Q466.4 199.7 456.3 199.7Q446.2 199.7 446.2 193.9Q446.2 188.0 454.0 178.4Q461.8 168.8 472.8 159.7Q483.9 150.6 497.3 144.0Q510.6 137.3 520.9 137.3Q531.2 137.3 531.2 144.6L531.2 144.6Q531.2 149.8 521.4 157.1Q511.7 164.4 509.5 164.4Q507.3 164.4 507.3 163.3L507.3 163.3Q507.3 161.8 509.3 160.5L509.3 160.5Q518.2 154.2 518.2 148.7Q518.2 143.1 513.5 143.1L513.5 143.1Q502.1 143.1 481.7 162.4Q461.2 181.8 461.2 189.9L461.2 189.9Q461.2 192.2 465.0 192.2Q468.8 192.2 477.9 186.1Q487.0 180.0 491.7 174.3L491.7 174.3L498.7 165.4Q500.0 163.6 502.1 163.6Q504.1 163.6 505.7 164.9Q507.3 166.2 507.3 167.5L507.3 167.5L475.8 211.2L514.3 187Q531.4 176.6 548.6 162.0L548.6 162.0ZM555.9 154.8L555.9 154.8L555.4 151.9Q555.4 150.6 560.8 150.6L560.8 150.6Q563.9 150.6 563.9 154.5Q563.9 158.4 555.0 171.8Q546 185.2 546 185.7Q546 186.2 547.0 186.2Q548.1 186.2 571.1 168.0Q594.1 149.8 598.8 149.8Q603.5 149.8 603.5 153.1Q603.5 156.3 600.9 160.3Q598.3 164.4 589.9 174.9Q581.6 185.4 581.1 186.2Q580.6 187 580.6 188.0Q580.6 189.1 582.3 189.1Q584.0 189.1 607.9 171.4Q631.8 153.7 635.2 153.7Q638.6 153.7 638.6 156.6L638.6 156.6Q638.6 161.8 627.1 174.8Q615.7 187.8 615.7 191.3Q615.7 194.8 618.4 194.8Q621.1 194.8 632.1 187.5L632.1 187.5Q651.6 174.5 667.9 161.3L667.9 161.3L673.7 156.6Q675.7 155.3 677.2 155.3Q678.6 155.3 678.6 156.8L678.6 156.8L678.6 157.6Q623.7 203.4 610.7 203.4L610.7 203.4Q603.2 203.4 603.2 197.1L603.2 197.1Q603.2 191.9 610.7 181.8Q618.3 171.7 618.3 170.8Q618.3 169.8 617.6 169.8Q617.0 169.8 596.3 184.7Q575.6 199.5 571.7 199.5L571.7 199.5Q569.9 199.5 568.6 198.1Q567.3 196.6 567.3 195.1L567.3 195.1Q567.3 190.4 578.5 176.1L578.5 176.1Q589.7 162.0 589.7 160.7L589.7 160.7Q589.7 159.4 588.1 159.4L588.1 159.4Q586.3 159.4 551.2 188.0L551.2 188.0L538.2 198.4Q534.8 201.3 533.1 201.3Q531.4 201.3 529.9 200.4Q528.3 199.5 528.3 197.7Q528.3 195.8 532.9 188.8Q537.4 181.8 544.7 171.7L544.7 171.7Q555.9 156.6 555.9 154.8ZM701.4 121.5Q703.8 121.5 705.3 123.0Q706.7 124.6 706.7 127.5Q706.7 130.3 702.8 134.7Q698.9 139.2 696.0 139.2Q693.2 139.2 691.9 137.5Q690.6 135.8 690.6 133.6Q690.6 131.4 694.7 126.4Q698.9 121.5 701.4 121.5ZM717.1 161.3L722.8 156.6Q724.9 155.3 726.1 155.3Q727.2 155.3 727.2 156.8L727.2 156.8L727.2 157.6Q728.3 157.6 713.3 169.1Q698.4 180.5 681.3 191.9Q664.3 203.4 659.9 203.4L659.9 203.4Q652.3 203.4 652.3 197.1L652.3 197.1Q652.3 189.6 665.3 168.7Q678.3 147.7 684.3 147.7L684.3 147.7Q688.7 147.7 688.7 151.1Q688.7 154.5 676.8 169.6Q664.8 184.7 664.8 191.2L664.8 191.2Q664.8 194.8 667.6 194.8Q670.3 194.8 681.2 187.5L681.2 187.5Q700.7 174.5 717.1 161.3L717.1 161.3ZM827.8 156.8L827.8 157.6Q773.0 203.4 760.0 203.4L760.0 203.4Q752.4 203.4 752.4 197.1Q752.4 190.9 758.0 182.3Q763.6 173.7 769.2 167.1Q774.8 160.5 774.8 159.2Q774.8 157.9 774.0 157.9L774.0 157.9Q749.8 174 745.3 177.6Q740.7 181.3 730.5 189.6Q720.2 197.9 717.1 200Q714.0 202.1 710.3 202.1L710.3 202.1Q706.7 202.1 706.7 199.0L706.7 199.0Q706.7 195.3 721.2 176.1L721.2 176.1Q735.3 156.8 735.3 154.5L735.3 154.5Q735.3 154.0 734.4 154.0Q733.5 154.0 711.9 169.8L711.9 169.8L710.8 165.9Q729.3 151.1 735.8 147.0Q742.3 142.8 746.3 142.8Q750.4 142.8 750.4 146.7L750.4 146.7Q750.4 149.3 735.7 167.9Q721.0 186.5 721.0 187.9Q721.0 189.3 721.9 189.3Q722.8 189.3 751.5 168.4Q780.3 147.5 786.5 147.5L786.5 147.5Q788.3 147.5 790.0 148.9Q791.7 150.3 791.7 151.6L791.7 151.6Q791.7 154.8 777.9 172.3Q764.1 189.9 764.1 192.2Q764.1 194.5 767.4 194.5Q770.6 194.5 781.3 187.5L781.3 187.5Q800.8 174.8 817.2 161.3L817.2 161.3L822.9 156.6Q824.7 155.3 826.3 155.3Q827.8 155.3 827.8 156.8L827.8 156.8ZM1003.6 70.5L1003.6 70.5Q1003.6 71.8 1003.1 75.5L1003.1 75.5Q1010.6 68.7 1026.1 54.3Q1041.6 39.8 1052.1 30.5Q1062.6 21.1 1075.6 10.7L1075.6 10.7Q1101.9-10.6 1116.7-10.6L1116.7-10.6Q1120.3-10.6 1120.3-8.3L1120.3-8.3Q1120.1-3.1 1115.7 1.0Q1111.2 5 1105.7 6.2Q1100.1 7.3 1091.0 12.4Q1081.9 17.5 1069.8 26.6Q1057.7 35.7 1048.1 43.5Q1038.4 51.3 1023.6 63.6Q1008.8 76.0 1001.8 81.7L1001.8 81.7Q1000.0 89.2 986.6 131.1Q973.2 173.0 973.2 184.4L973.2 184.4Q973.2 198.7 987.2 198.7L987.2 198.7Q995.3 198.7 1002.7 195.7Q1010.1 192.7 1014.4 189.6Q1018.7 186.5 1019.5 186.5Q1020.2 186.5 1020.2 187.5L1020.2 187.5Q1020.2 193.5 1005.2 200Q990.1 206.5 981.5 206.5L981.5 206.5Q963.6 206.5 963.6 187.8L963.6 187.8Q963.6 170.1 973.4 139.7L973.4 139.7Q976.8 129.3 982.7 112.4Q988.5 95.5 989.8 91.3L989.8 91.3Q969.3 107.2 961.7 107.2Q954.2 107.2 954.2 101.5L954.2 101.5Q954.2 92.4 970.6 77.5Q987.0 62.7 997.9 62.7L997.9 62.7Q1003.6 62.7 1003.6 70.5ZM856.6 190.3Q857.7 188.6 859.2 188.2Q860.6 187.8 862.7 187.8Q864.8 187.8 865.3 189.7Q865.8 191.7 866.3 191.7L866.3 191.7Q877.8 183.4 899.3 155.2Q920.9 126.9 939.6 93.0Q958.4 59.1 958.4 41.7L958.4 41.7Q957.8 29.4 949.5 23.2L949.5 23.2Q942.2 18 911.4 18Q880.6 18 862.6 24.1Q844.5 30.2 844.5 40.1L844.5 40.1Q844.5 46.3 853.5 50.1Q862.4 53.9 871.5 55.2L871.5 55.2Q875.2 56.2 883.1 57Q891.0 57.8 897.5 58.8Q904.0 59.9 910.5 61.7L910.5 61.7Q925.1 66.1 925.1 78.3L925.1 78.3L924.0 79.9Q919.6 73.9 915.7 72.5Q911.8 71.0 910.4 70.5Q909.0 70 905.1 69.3Q901.2 68.7 899.3 68.4L899.3 68.4Q893.9 67.7 884.5 66.6L884.5 66.6Q836.7 60.6 836.7 43.0L836.7 43.0Q836.7 33.9 845.9 27.4Q855.1 20.9 869.4 18L869.4 18Q894.4 13.1 918.6 13.1L918.6 13.1Q946.9 13.1 957.8 19.8L957.8 19.8Q962.3 22.7 965.5 28.5Q968.8 34.4 968.8 42.4L968.8 42.4Q968.8 57.8 943.8 99.6Q918.8 141.5 890.4 177.0Q861.9 212.5 853.1 212.5L853.1 212.5Q848.6 212.5 848.6 208.1L848.6 208.1Q848.6 206.2 849.7 204.0Q850.7 201.8 852.4 198.1Q854.1 194.3 854.8 193.1Q855.4 191.9 856.6 190.3ZM964.3 100.7L964.3 100.7Q972.7 100.7 991.6 85.1L991.6 85.1Q993.5 79.6 993.5 76.5L993.5 76.5Q993.5 71.0 988.8 71.0L988.8 71.0Q982.8 71.0 972.1 82.0Q961.5 92.9 961.5 98.3L961.5 98.3Q961.5 100.7 964.3 100.7ZM1118 165.7L1118 165.7L1116.4 157.4Q1116.4 155.3 1117.5 153.7Q1118.5 152.2 1120.9 152.2Q1123.2 152.2 1124.6 155.7Q1126.1 159.2 1126.1 162.8L1126.1 162.8Q1126.1 176.1 1111.5 190.1Q1096.9 204.2 1081.3 204.2L1081.3 204.2Q1077.7 204.2 1075.6 201.9Q1073.5 199.7 1073.5 196.2Q1073.5 192.7 1077.0 186.0Q1080.6 179.2 1080.6 177.6Q1080.6 176.1 1079.8 176.1Q1079 176.1 1078.5 176.6L1078.5 176.6Q1052.5 198.4 1040.3 198.4L1040.3 198.4Q1033.0 198.4 1033.0 192.2L1033.0 192.2Q1033.0 182.3 1047.7 164.5Q1062.4 146.7 1068.6 146.7L1068.6 146.7Q1072.5 146.7 1072.5 148.1Q1072.5 149.6 1067.7 154.2Q1062.9 158.9 1053.1 171.0Q1043.4 183.1 1043.4 188.6L1043.4 188.6Q1043.4 191.9 1048.6 191.9Q1053.8 191.9 1071.5 177.8Q1089.1 163.6 1100.1 151.9L1100.1 151.9Q1104.2 147.7 1107.2 147.7Q1110.2 147.7 1110.2 149.7Q1110.2 151.6 1109.0 153.5Q1107.9 155.3 1101.1 163.1L1101.1 163.1Q1084.2 183.6 1084.2 195.3L1084.2 195.3Q1084.2 198.4 1086.5 198.4L1086.5 198.4Q1096.2 198.4 1107.1 188.2Q1118 177.9 1118 165.7ZM1172.6 177.6L1172.6 177.6Q1187.2 177.6 1207.4 161.3L1207.4 161.3L1211.9 162.6Q1186.4 183.9 1167.9 183.9L1167.9 183.9Q1165.8 183.9 1164.8 183.6L1164.8 183.6Q1157.8 192.2 1149.5 197.5Q1141.1 202.9 1134.9 202.9L1134.9 202.9Q1125.0 202.9 1125.0 191.8Q1125.0 180.8 1143.5 162.3L1143.5 162.3Q1140.4 154.8 1140.4 146.4Q1140.4 138.1 1146.3 132.9Q1152.3 127.7 1160.3 127.7Q1168.2 127.7 1173.6 132.9Q1179.1 138.1 1179.1 147.7L1179.1 147.7Q1179.1 162.6 1169.5 177.4L1169.5 177.4Q1170.5 177.6 1172.6 177.6ZM1164.3 175.0L1164.3 175.0Q1172.3 161.5 1172.3 152.0Q1172.3 142.5 1167.7 138.0Q1163.0 133.4 1158.6 133.4L1158.6 133.4Q1149.5 133.4 1149.5 142.8Q1149.5 152.2 1153.6 161.4Q1157.8 170.6 1164.3 175.0ZM1135.7 190.4L1135.7 190.4Q1135.7 195.6 1142.4 195.6Q1149.2 195.6 1159.6 181.8L1159.6 181.8Q1152.6 178.2 1147.1 169.1L1147.1 169.1Q1135.7 181.5 1135.7 190.4ZM1318.2 156.8L1318.2 157.6Q1263.3 203.4 1250.3 203.4L1250.3 203.4Q1242.8 203.4 1242.8 197.1Q1242.8 190.9 1248.4 182.3Q1254.0 173.7 1259.6 167.1Q1265.2 160.5 1265.2 159.2Q1265.2 157.9 1264.4 157.9L1264.4 157.9Q1240.2 174 1235.7 177.6Q1231.1 181.3 1220.8 189.6Q1210.6 197.9 1207.4 200Q1204.3 202.1 1200.7 202.1L1200.7 202.1Q1197.0 202.1 1197.0 199.0L1197.0 199.0Q1197.0 195.3 1211.6 176.1L1211.6 176.1Q1225.6 156.8 1225.6 154.5L1225.6 154.5Q1225.6 154.0 1224.7 154.0Q1223.8 154.0 1202.2 169.8L1202.2 169.8L1201.2 165.9Q1219.7 151.1 1226.2 147.0Q1232.7 142.8 1236.7 142.8Q1240.7 142.8 1240.7 146.7L1240.7 146.7Q1240.7 149.3 1226.0 167.9Q1211.3 186.5 1211.3 187.9Q1211.3 189.3 1212.3 189.3Q1213.2 189.3 1241.9 168.4Q1270.6 147.5 1276.9 147.5L1276.9 147.5Q1278.7 147.5 1280.4 148.9Q1282.1 150.3 1282.1 151.6L1282.1 151.6Q1282.1 154.8 1268.3 172.3Q1254.5 189.9 1254.5 192.2Q1254.5 194.5 1257.8 194.5Q1261 194.5 1271.7 187.5L1271.7 187.5Q1291.2 174.8 1307.5 161.3L1307.5 161.3L1313.3 156.6Q1315.1 155.3 1316.6 155.3Q1318.2 155.3 1318.2 156.8L1318.2 156.8Z"/>
+    </svg>
+    <div class="who"><h1>AI 서비스 개발자, 권승민.</h1><p>아이디어를 출시까지, 출시를 운영까지 가져갑니다.</p></div>
+  </div>
+  <div class="sfoot lt"><span><span class="n">00</span>The beginning</span><a href="#creed">Scroll to follow my line ↓</a><span class="r"><a href="#work">Work</a><a href="#contact">Contact</a></span></div>
+</section>
+
+<style>
+.creed{padding:clamp(100px,16vw,220px) max(5vw,16px);background:var(--paper)}
+.creed p{margin:0 auto;max-width:1100px;font-size:clamp(30px,4.4vw,66px);line-height:1.18;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+.creed .w{display:inline-block;white-space:pre}
+.cw{display:grid;max-width:1100px;margin:0 auto;outline:none;cursor:default}
+.cw>p{grid-area:1/1;transition:opacity .3s ease}
+.cw .ko{opacity:0;pointer-events:none;letter-spacing:-.045em}
+.cw:hover #creedText,.cw:focus-visible #creedText,.cw.t #creedText{opacity:0!important}
+.cw:hover .ko,.cw:focus-visible .ko,.cw.t .ko{opacity:1}
+.creed small{display:block;max-width:1100px;margin:36px auto 0;font-size:12px;color:var(--mute);text-transform:uppercase}
+</style>
+<section class="creed" id="creed">
+  <div class="cw" id="cw" tabindex="0" aria-describedby="creedKo">
+  <p id="creedText">I don’t start with the tech. I define the problem first, check what AI gives me against code and real sources, and read the logs after launch.</p>
+  <p class="ko" id="creedKo" lang="ko">기술을 먼저 고르지 않습니다. 문제를 먼저 정의하고, AI가 낸 결과는 코드와 실제 출처로 검증하고, 출시한 뒤에는 로그를 봅니다.</p>
+  </div>
+  <small class="lt">How I work</small>
+</section>
+
+<style>
+.band{background:var(--band);padding:clamp(90px,11vw,160px) max(5vw,16px);transition:background .5s}
+.idx{max-width:860px;margin:0 auto}
+.ab{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,6vw,100px);max-width:1240px;margin:0 auto;align-items:start}
+.ab .idx{margin:0}
+.me{margin:0;position:relative;overflow:hidden}
+@media(min-width:900px){.me{position:sticky;top:90px}}
+.me img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.05)}
+.me .c{position:absolute;inset:0;height:auto;filter:none;clip-path:circle(0% at var(--mx,50%) var(--my,50%));transition:clip-path .7s cubic-bezier(.2,.8,.2,1);z-index:1}
+.me:hover .c{clip-path:circle(150% at var(--mx,50%) var(--my,50%))}
+.me figcaption{font-size:12px;text-transform:uppercase;margin-top:10px;color:var(--bmute)}
+@media(max-width:899px){.ab{grid-template-columns:minmax(0,1fr)}.me{max-width:340px}}
+.idx h2{font:400 12px/1 "Tenor Sans",sans-serif;text-transform:uppercase;color:var(--bmute);margin:0 0 22px}
+.idx dl{margin:0 0 88px;display:grid;grid-template-columns:180px minmax(0,1fr);row-gap:14px;column-gap:28px}
+.idx dt{font-weight:600}
+.idx dd{margin:0;color:var(--bmute)}
+.idx dd a{color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s}
+.idx dd a:hover{background-size:0 1px;background-position:100% 100%}
+.rows{margin:0 0 88px;border-top:1px solid rgb(0 0 0/.2)}
+.row{width:100%;display:grid;grid-template-columns:180px minmax(0,1fr) auto;column-gap:28px;align-items:baseline;padding:17px 0;border:0;border-bottom:1px solid rgb(0 0 0/.2);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative;overflow:hidden}
+.row::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.row>*{position:relative;transition:color .3s,transform .45s cubic-bezier(.7,0,.2,1)}
+.row b{font-weight:600}
+.row span{color:var(--bmute)}
+.row em{font:normal 12px/1 "Tenor Sans",sans-serif;color:var(--bmute);white-space:nowrap}
+.row:hover::before,.row:focus-visible::before{transform:scaleY(1)}
+.row:hover>*,.row:focus-visible>*{color:var(--band);transform:translateX(12px)}
+@media(max-width:640px){.idx dl{grid-template-columns:minmax(0,1fr);row-gap:2px}.idx dd{margin-bottom:14px}.row{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.row span{grid-column:1/3;grid-row:2}}
+</style>
+<section class="band" id="about">
+  <div class="ab">
+  <figure class="me"><img class="c" src="img/me.jpg" alt="" loading="lazy"><img class="bw" src="img/me-bw.jpg" alt="권승민 프로필 사진" loading="lazy"><figcaption class="lt">Kwon Seungmin, 2026</figcaption></figure>
+  <div class="idx">
+    <h2>About</h2>
+    <dl>
+      <dt>권승민</dt><dd>세종대학교 AI융합전자공학과, 2027년 2월 졸업 예정</dd>
+      <dt>하는 일</dt><dd>생성형 AI 활용 개발, AI 음성·오디오 신호처리</dd>
+      <dt>강점</dt><dd>혼자 기획해서 출시하고, 출시 뒤 장애와 피드백까지 직접 받아냅니다</dd>
+    </dl>
+    <h2>Index</h2>
+    <div class="rows" id="rows"></div>
+    <h2>Elsewhere</h2>
+    <dl style="margin-bottom:0">
+      <dt>Email</dt><dd><a href="mailto:tmdals9027@naver.com">tmdals9027@naver.com</a></dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/tmdals9027">github.com/tmdals9027</a></dd>
+      <dt>앱</dt><dd><a href="https://tossminiapp.com/d/today-receipt/launch?referrer=appsintoss.common_module_share">오늘의 영수증 열기 ↗</a></dd>
+    </dl>
+  </div>
+  </div>
+</section>
+
+<style>
+.work{background:var(--bg);position:relative;overflow:hidden}
+.whead{display:flex;justify-content:flex-start;gap:28px;align-items:end;padding:28px max(2.6vw,16px) 0;font-size:12px;text-transform:uppercase}
+.track{display:grid;gap:72px;padding:40px max(2.6vw,16px) 80px}
+.panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,3.4vw,56px);align-items:center}
+.pa{position:relative;aspect-ratio:4/3;background:var(--stone);overflow:hidden}
+.pa svg{display:block;width:100%;height:100%}
+.pnum{position:absolute;left:14px;top:12px;font:12px/1 "Tenor Sans",sans-serif;z-index:1}
+.pt{min-width:0}
+.pk{display:block;height:clamp(70px,9vw,128px);margin:0 0 18px}
+.pk svg{height:100%;width:auto;display:block;overflow:visible}
+.pt h3{font-size:clamp(24px,2.3vw,34px);line-height:1.2;font-weight:700;letter-spacing:-.03em;margin:0 0 6px}
+.pt .pm{font-size:14px;color:var(--mute);margin:0 0 18px}
+.pt .po{font-size:clamp(16px,1.25vw,18px);margin:0 0 30px;max-width:32em}
+.pb{display:inline-flex;gap:10px;align-items:center;height:48px;padding:0 22px;border:1px solid var(--ink);border-radius:99px;background:none;font:inherit;font-size:15px;font-weight:500;cursor:pointer;color:var(--ink);transition:background .3s,color .3s}
+.pb:hover{background:var(--ink);color:var(--paper)}
+.pb i{font-style:normal;transition:transform .3s}
+.pb:hover i{transform:rotate(90deg)}
+.plink{margin-left:16px;font-size:15px;text-underline-offset:4px}
+.prog{position:absolute;left:max(2.6vw,16px);right:max(2.6vw,16px);bottom:28px;height:1px;background:var(--rule);display:none}
+.prog i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.work.h .track{display:flex;width:max-content;gap:6vw;padding:5vh max(2.6vw,16px) 0;height:calc(100svh - 60px);align-items:center}
+.work.h .panel{width:min(84vw,1220px);flex:none}
+.work.h .prog{display:block}
+@media(max-width:899px){.panel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="work" id="work">
+  <div class="whead lt"><span>Selected work</span><span id="wcount">8 projects</span></div>
+  <div class="track" id="track"></div>
+  <div class="prog" aria-hidden="true"><i id="progi"></i></div>
+</section>
+
+
+<style>
+.mq{background:var(--paper);padding:clamp(60px,8vw,110px) 0;overflow:hidden;border-bottom:1px solid var(--rule)}
+.mrow{display:flex;width:max-content;white-space:nowrap}
+.mrow span{display:inline-flex;align-items:center;gap:.5em;padding-right:.5em;font:500 clamp(44px,7vw,110px)/1.05 Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;text-transform:uppercase;letter-spacing:-.01em}
+.mrow span::after{content:"";width:.22em;height:.22em;border-radius:50%;background:var(--band);margin-left:.3em}
+.mrow.o span{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+</style>
+<section class="mq" aria-label="사용 기술">
+  <div class="mrow" id="mq1"></div>
+  <div class="mrow o" id="mq2"></div>
+</section>
+
+<style>
+.music{background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(80px,10vw,150px) max(5vw,16px)}
+.vin{width:min(100%,520px);justify-self:center}
+.vin svg{display:block;width:100%;height:auto}
+.music h2{font-size:clamp(30px,3.6vw,52px);line-height:1.12;letter-spacing:-.035em;margin:0 0 18px;font-weight:700;text-wrap:balance}
+.music p{margin:0 0 14px;max-width:30em}
+.music .note{color:var(--mute);font-size:14px}
+@media(max-width:800px){.music{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="music" id="music">
+  <div class="vin"><svg id="vinyl" viewBox="0 0 400 400" role="img" aria-label="Chandelier 레코드판 그림"></svg></div>
+  <div>
+    <h2>코드 밖에서는 음악을 만듭니다.</h2>
+    <p>2026년 1월 힙합 싱글 ‘Chandelier’를 냈습니다. 작사부터 믹스, 마스터링까지 직접 했습니다.</p>
+    <p>2025년엔 음악중앙동아리 회장이었습니다. 학교 근처 작업실을 공동으로 쓰게 바꾸자 한 해 곡 수가 수십 곡에서 수백 곡으로, 부원 수는 50명 안팎에서 2배 이상으로 늘었습니다.</p>
+    <p style="margin-top:26px"><a class="pb" href="https://linktr.ee/handsomeseungmin0" style="text-decoration:none">Chandelier 듣기 <i>↗</i></a></p>
+  </div>
+</section>
+
+<style>
+.end{background:var(--band);padding:clamp(90px,11vw,160px) 0 0;overflow:hidden;transition:background .5s}
+.end .in{padding:0 max(2.6vw,16px)}
+.end h2{font-size:clamp(34px,5.2vw,80px);line-height:1.05;letter-spacing:-.045em;font-weight:700;margin:0 0 40px;max-width:12em}
+.mail{display:inline-flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:56px}
+.mail a{font-size:clamp(22px,2.6vw,36px);font-weight:500;letter-spacing:-.02em;text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 2px no-repeat}
+.mail button{height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);background:none;font:inherit;font-size:14px;cursor:pointer}
+.mail button:hover{background:var(--ink);color:var(--band)}
+.ecols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:14px;padding-bottom:40px}
+.ecols h3{font:12px/1 "Tenor Sans",sans-serif;text-transform:uppercase;color:var(--bmute);margin:0 0 10px;font-weight:400}
+.ecols a{display:block;text-decoration:none;padding:3px 0}
+.ecols a:hover{text-decoration:line-through}
+@media(max-width:700px){.ecols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.end .nm{margin-top:10px}
+</style>
+<footer class="end" id="contact">
+  <div class="in">
+    <h2>Have something worth building? Let’s talk.</h2>
+    <div class="mail"><a href="mailto:tmdals9027@naver.com">tmdals9027@naver.com</a><button type="button" id="copy">주소 복사</button></div>
+    <div class="ecols">
+      <div><h3 class="lt">Work</h3><a href="https://tossminiapp.com/d/today-receipt/launch?referrer=appsintoss.common_module_share">오늘의 영수증 ↗</a><a href="https://github.com/tmdals9027/Capstone">Signal Catch ↗</a></div>
+      <div><h3 class="lt">Code</h3><a href="https://github.com/tmdals9027">GitHub ↗</a></div>
+      <div><h3 class="lt">Based in</h3><span>서울</span></div>
+    </div>
+  </div>
+  <svg class="nm" id="nmEnd" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax meet"><text x="0" y="300" font-size="300" textLength="1000" lengthAdjust="spacingAndGlyphs">KWONSEUNGMIN</text></svg>
+</footer>
+
+
+<style>
+.dlg{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.dlg::backdrop{background:rgb(0 0 0/.5)}
+.dtop{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px max(2.6vw,16px);background:rgb(255 255 255/.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px;text-transform:uppercase}
+.dtop button{height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--ink);background:var(--paper);font:inherit;cursor:pointer}
+.dtop button:hover{background:var(--ink);color:var(--paper)}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:30px max(2.6vw,16px) 60px;align-items:end;border-bottom:1px solid var(--rule)}
+.dhead .pa{max-width:620px}
+.dhead h2{font-size:clamp(34px,4.4vw,64px);line-height:1.05;letter-spacing:-.045em;margin:0 0 14px}
+.dhead p{margin:0 0 6px;color:var(--mute);font-size:14px}
+.dhead .stk{color:var(--ink)}
+.dbody{max-width:760px;margin:0 auto;padding:60px max(5vw,16px) 120px}
+.dbody .sum{font-size:clamp(19px,1.7vw,22px);line-height:1.6;letter-spacing:-.02em;margin:0 0 20px}
+.dbody h4{font-size:18px;margin:48px 0 10px;letter-spacing:-.02em}
+.dbody p{margin:0 0 12px}
+.dbody ul{margin:0;padding-left:1.1em}
+.dbody li{margin-bottom:9px}
+.dbody li b{font-weight:600}
+.note{color:var(--mute);font-size:14px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 22px;margin:0}
+.kv dt{font-weight:600}
+.kv dd{margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;padding:0;list-style:none}
+.flow li{margin:0;padding:6px 13px;border:1px solid var(--ink);border-radius:99px;font-size:14px;white-space:nowrap}
+.flow li.hot{background:var(--band);border-color:var(--band)}
+.score{display:flex;height:48px;margin:6px 0 8px;font-size:14px;border:1px solid var(--ink)}
+.score span{display:flex;align-items:center;padding:0 12px;white-space:nowrap}
+.score .a{flex:80}
+.score .b,.score .c{flex:10;background:var(--band);justify-content:center;padding:0;border-left:1px solid var(--ink)}
+@media(max-width:800px){.dhead{grid-template-columns:minmax(0,1fr)}}
+.cur{position:fixed;left:0;top:0;z-index:60;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);color:var(--paper);pointer-events:none;display:grid;place-items:center;font-size:0;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),font-size .2s,opacity .3s;opacity:0}
+.cur.on{opacity:1}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;font-size:13px}
+@media(hover:none),(pointer:coarse){.cur{display:none}}
+</style>
+<dialog class="dlg" id="dlg" aria-labelledby="dtitle" data-lenis-prevent>
+  <div class="dtop lt"><span id="dcount"></span><button type="button" id="dclose">Close ✕</button></div>
+  <div class="dhead"><div class="pa" id="dart"></div><div><h2 id="dtitle"></h2><p id="dmeta"></p><p class="stk" id="dstack"></p><p id="dlink"></p></div></div>
+  <div class="dbody" id="dbody"></div>
+</dialog>
+<div class="cur" id="cur" aria-hidden="true"></div>
+
+<template id="t-receipt">
+  <p class="sum">하루 동안 한 일을 줄글로 적으면 AI가 기준 시급 10,320원으로 기회비용을 계산해, 항목별 금액이 찍힌 영수증으로 정산해 주는 앱입니다. 기획 시작(7.17)부터 정식 출시(7.23)까지 약 1주일이 걸렸습니다.</p>
+  <h4>두 가지 가설에서 출발했습니다</h4>
+  <ul><li><b>입력 장벽을 낮추면 꾸준히 쓴다.</b> 항목 체크 대신 하루를 줄글로 쓰면 AI가 구조화합니다.</li><li><b>혼자 하는 기록은 오래 못 간다.</b> 친구 2~8명이 모이는 랭킹방에서 매일 자정 순위를 공개하고, 꼴찌의 영수증은 다음 날 방 메인에 올라가 댓글과 리액션을 받습니다.</li></ul>
+  <h4>AI 응답이 실패해도 정산은 끝나게 했습니다</h4>
+  <p>Gemini 기본 모델이 실패하면 3회 재시도 후 보조 모델로 자동 전환합니다. 계산 규칙, 출력 항목, 말투는 시스템 프롬프트로 고정했습니다. 인스타그램 스토리 공유, 날짜별 금액이 도장처럼 찍히는 캘린더, 리워드 광고로 풀리는 테마와 다시 쓰기도 넣었습니다.</p>
+  <h4>토스 로그인은 역할을 나눠서 붙였습니다</h4>
+  <p>토스 로그인은 mTLS 인증서 기반 서버 간 통신이 필요했습니다. 인증서 발급, 배포, 실기기 테스트는 직접 했고, 스펙 해석과 서버 코드 작성에는 AI를 활용했습니다.</p>
+  <h4>출시 뒤에 더 많이 배웠습니다</h4>
+  <ul>
+    <li><b>출시 첫날 밤 장애.</b> 하루 정산이 무한 로딩됐습니다. 클라이언트 타임아웃 부재, Gemini 503, 서버 재시도 예산보다 짧은 게이트웨이 타임아웃, 한 시도가 예산을 다 쓰는 설계 결함이 겹쳤고, 결정적으로 배포는 성공으로 떴는데 오래된 코드가 나가고 있었습니다. 수정본을 통째로 재배포하고 새 로그 포맷이 실제로 찍히는지 확인해 해결했습니다.</li>
+    <li><b>못 잡은 버그를 안고 출시한 결정.</b> 인스타 공유 후 복귀하면 화면이 멈췄습니다. 가설 세 개를 시도했고 하나는 오히려 악화됐습니다. 진단 라벨로 멈춤 지점을 특정한 뒤 타임아웃 강제 해제 안전장치를 넣고 알려진 이슈로 문서화해 출시했습니다.</li>
+    <li><b>피드백으로 바꾼 데이터 모델.</b> 방 하나에만 들어갈 수 있다는 피드백을 받고 최대 5개 방 동시 가입으로 바꿨습니다. DB 유니크 제약, Edge Function, 프론트엔드를 모두 고친 전제 변경이었습니다.</li>
+    <li><b>몇 달 뒤의 조용한 장애.</b> Supabase 무료 플랜이 7일 비활성 프로젝트를 일시정지시키는 정책 때문이었습니다. 즉시 복구하고 매주 자동 리마인드를 걸었습니다.</li>
+  </ul>
+  <h4>결과</h4>
+  <p>정식 출시 후 리워드형·배너형 인앱 광고를 연동했습니다. 기능을 만드는 능력과 서비스를 운영하는 능력은 다르고, 장애 앞에서는 추측보다 로그와 실제 상태를 보는 쪽이 가장 빨랐습니다.</p>
+</template>
+<template id="t-pipeline">
+  <p class="sum">첫 테스트에서 써본 적 없는 제품의 1인칭 후기, 원본에 없는 스펙, 마크다운 기호가 그대로 나왔습니다. 프롬프트만으로는 신뢰성이 나오지 않아 출력 검증을 코드로 분리했습니다.</p>
+  <h4>생성 한 번, 검증 두 번</h4>
+  <ul class="flow"><li>원본 입력</li><li>프롬프트 조립</li><li>Gemini (JSON 스키마)</li><li>자동 정리</li><li class="hot">규칙 검수</li><li class="hot">2차 LLM 팩트체크</li><li>재생성 최대 3회</li><li>PASS / REVIEW 저장</li></ul>
+  <p class="note">“확신 있게 쓰라”는 지침이 지어내는 양을 늘려서, 규칙을 “원본에 있는 건 단정적으로, 없는 건 쓰지 않는다”로 바꿨습니다.</p>
+  <h4>구현 포인트</h4>
+  <ul>
+    <li><b>구조화 출력.</b> pydantic 모델을 response_schema로 넘기고, 응답이 깨지면 원인(빈 응답, MAX_TOKENS, 안전 필터, RECITATION)별로 다른 재요청 문구를 붙입니다.</li>
+    <li><b>에러와 경고 2단계 검수.</b> 서식은 코드가 즉시 고치고, 허위 경험담, AI 말투, 과장 표현, 원문 40자 이상 복사, 원본에 없는 숫자는 에러로 올려 재생성합니다.</li>
+    <li><b>LLM-as-verifier.</b> 정규식으로 못 잡는 원본에 없는 서술을 별도 호출로 대조합니다. “애매하면 넣지 마라”, temperature 0.</li>
+    <li><b>결정적 처리.</b> 공정위 문구, 제휴 링크 자리, 기준 날짜는 LLM이 아니라 코드가 넣습니다.</li>
+    <li><b>운영 안정성.</b> 429를 분당 제한과 일일 소진으로 구분하고, 서버 오류는 지수 백오프, 모델 단종(404)은 추천 모델명으로 자동 교체, 실패 입력은 failed 폴더로 격리합니다.</li>
+    <li><b>테스트.</b> API 없이 검수 로직만 도는 selftest로 버그 2건을 찾았고, 가짜 Gemini 클라이언트를 주입해 전체 흐름을 오프라인으로 검증했습니다.</li>
+  </ul>
+</template>
+<template id="t-signal">
+  <p class="sum">이력서, 자소서, 지원 기업과 직무로 맞춤 면접 질문을 만들고, 100점 만점 리포트로 피드백하는 AI 비대면 면접 연습 시스템입니다.</p>
+  <div class="score" role="img" aria-label="배점: 답변 내용 80점, 시각 비언어 10점, 음성 전달 습관 10점"><span class="a">답변 내용 80</span><span class="b">10</span><span class="c">10</span></div>
+  <p class="note">노란 두 칸, 시각 비언어 10점과 음성 전달 습관 10점이 제 담당입니다. 표정은 질문과 카메라 환경에 따라 흔들려서 일부러 보조 지표로 낮게 설계했습니다.</p>
+  <h4>주제를 두 번 바꾼 끝에 정했습니다</h4>
+  <dl class="kv"><dt>처음</dt><dd>얼굴 인식 키오스크. QR이나 로그인으로 충분해 얼굴 인식이 필요한 이유를 설명하지 못함</dd><dt>두 번째</dt><dd>졸음 분석. 기존 시스템과 비슷하고 피드백 범위가 좁음</dd><dt>최종</dt><dd>면접 연습. 생성형 AI와 얼굴 AI의 결과를 하나의 피드백으로 묶을 수 있음</dd></dl>
+  <h4>음성은 인상이 아니라 숫자로</h4>
+  <p>Whisper에서 단어별 timestamp까지 받아 말하기 속도(단어 수 ÷ 발화 시간), 단어 사이 침묵 구간, 군더더기(“음”, “어”, “그”, “이제”)와 반복어 빈도를 계산했습니다.</p>
+  <h4>시각 분석은 오판정을 줄이는 데 시간을 썼습니다</h4>
+  <ul><li>MediaPipe 랜드마크로 눈 깜빡임(EAR), 미소(얼굴 크기로 정규화한 입꼬리 비율), 시선(홍채 위치), 자세(코끝 이동량) 계산</li><li>시작 전 3초 무표정 캘리브레이션으로 개인별 기준값 설정</li><li>말하는 입 모양이 미소로 잡히는 문제는 발화 구간을 감지해 제외, 깜빡이는 순간 튀는 홍채 좌표는 직전 상태 유지</li><li>카메라 분석을 별도 스레드(BackgroundAnalyzer)로 분리해 30fps에서 프레임 드롭률 1% 미만</li></ul>
+  <h4>결과와 다음 단계</h4>
+  <p>팀 테스트에서 4,000자 이상 입력을 1,500자 이하로 압축해 토큰 초과 에러 0%, 질문 생성 평균 2.5초 이내를 확인했습니다(제한된 환경 기준). 다음은 억양, 음량, 떨림 같은 음향 특성 분석입니다.</p>
+</template>
+<template id="t-inventory">
+  <p class="sum">엑셀과 수기로 여러 SKU를 관리하다 재고 파악이 늦고 발주 시점을 놓치던 업무를 하나의 프로그램으로 바꿨습니다. 매입처 4곳, 매출처 50곳 이상, 목표는 시중 ERP 수준이었습니다.</p>
+  <h4>쓰는 사람에 맞춰 기술을 골랐습니다</h4>
+  <p>담당자가 비개발자라 설치와 사용이 쉬워야 했습니다. Streamlit과 SQLite는 서버 없이 PC에서 돌고, 파일 하나로 백업됩니다.</p>
+  <h4>두 단계로 만들었습니다</h4>
+  <ul><li><b>핵심 기능.</b> 단가 자동 계산 입고, 재고 초과 출고 차단, 거래처별 단가 매핑, CSV·Excel 일괄 업로드(업로드 전 미등록 거래처, 단가 누락, 재고 부족 검사), 안전재고 대시보드, 반기 매출 리포트</li><li><b>우선순위를 정한 5개 추가 기능.</b> ERP 벤치마크로 거래명세서 PDF, 재고 조정, 품목코드와 월별 수불부, 발주 필요 품목과 매출 Top 5, 재고금액 표시. SKU 구조가 확정되지 않아도 돌아가는 기능이라 답을 기다리는 동안 먼저 끝냈습니다.</li></ul>
+  <h4>중간에 바뀐 요구에 대응했습니다</h4>
+  <ul><li>해외 첫 주문이 들어와 거래명세서를 수출용 인보이스와 패킹리스트로 통째로 교체</li><li>수출 물량이 100 단위로 떨어지지 않아 단위를 박스에서 개로 변경</li><li>월별 손익(마진율), 보너스(FOC), 향별 추이 메뉴 추가</li></ul>
+  <h4>검증과 AI 활용</h4>
+  <p>실제 수출 주문 1건을 입력해 원본 인보이스와 금액이 일치하는 것을 확인했고, 납품 후에도 수정 요청에 대응했습니다. 코드는 Claude로 작성하고 여러 AI로 교차검증했습니다.</p>
+</template>
+<template id="t-mcp">
+  <p class="sum">증권사 앱을 열고 따로 기록하던 일을 대화 한 번으로 줄이고, RSI와 이동평균을 실제 보유 종목에 적용하며 배우려고 만들었습니다. 판단은 사람이 하는 도구라 주문과 자동매매는 뺐습니다.</p>
+  <h4>MCP tool 구성</h4>
+  <dl class="kv"><dt>snapshot</dt><dd>종목별 현재가, 평가금액, 손익, 당일 등락률 (원화 기준)</dd><dt>signals</dt><dd>200일 이동평균 대비 위치, 52주 고점 대비 하락률, RSI(14)</dd><dt>deadlines</dt><dd>예금 만기, 청약 점검 같은 자금 일정 D-day</dd><dt>환율</dt><dd>USD/KRW와 전일 대비 변동률</dd><dt>briefing</dt><dd>위 4개를 한 번에. 일부가 실패해도 나머지는 정상 반환</dd><dt>log_trade</dt><dd>대화로 매매를 입력하면 설정 갱신, 매수는 가중평균으로 평단가 재계산</dd></dl>
+  <h4>서버가 죽지 않게 나눴습니다</h4>
+  <p>외부 API 호출은 모두 예외를 격리하고 실패 사유를 결과에 담습니다. 개인 데이터는 config/*.json, 기능은 tools/ 모듈로 분리하고 서버에는 등록만 합니다. 모듈마다 단독 실행으로 먼저 검증한 뒤 연결했습니다.</p>
+  <h4>트러블슈팅</h4>
+  <ul><li><b>서버가 목록에 안 뜸.</b> 수정한 설정 파일과 앱이 실제로 읽는 경로가 달랐음</li><li><b>연결 직후 종료.</b> Traceback에서 SDK 2.0.0의 FastMCP → MCPServer 변경을 찾고, dir()과 inspect로 패키지 구조를 확인해 수정</li><li><b>불안정한 라이브러리.</b> pykrx가 모든 날짜에 빈 응답을 줘서 그 위에 기능을 얹지 않고 보류</li><li><b>예약 실행.</b> 클라우드 예약 작업은 로컬 MCP에 접근할 수 없어 구조적 한계로 보고 대안을 비교해 선택</li></ul>
+  <p class="note">평가금액과 손익률이 증권사 앱과 일치함을 확인했습니다. RSI는 단순 이동평균 방식이라 Wilder 방식과 다를 수 있고, 시세는 비공식 소스에 의존합니다.</p>
+</template>
+<template id="t-led">
+  <p class="sum">상용 백색 LED(3030 패키지)의 광속과 효율을 각각 10% 올리는 과제에서, AI에게 일을 나눠 주는 구조를 설계했습니다. 에이전트를 개발한 것이 아니라 에이전트 환경을 쓰는 워크플로 설계입니다.</p>
+  <h4>네 단계로 나눴습니다</h4>
+  <dl class="kv"><dt>문제 정의</dt><dd>데이터시트로 몬테카를로 광선추적 시뮬레이터를 보정해 손실 지도 작성, 교안 기반 흔한 기술 제외 목록</dd><dt>발산</dt><dd>모순 해결, 버려진 자원, 타 분야 원리, 영역 융합의 네 관점을 서브에이전트 4개로 병렬 실행. 서로 결과를 못 보게 분리</dd><dt>새로움 검증</dt><dd>검색 에이전트 4개가 특허와 논문 선행기술을 병렬 조사, A/B/C 판정 (거의 같음 4, 유사 3, 미발견 1)</dd><dt>물리 점검</dt><dd>시뮬레이터와 계산으로 효과 크기 검증 (진행 중)</dd></dl>
+  <h4>할루시네이션과 비용을 같이 관리했습니다</h4>
+  <ul><li>모든 수치에 [제원표] [계산] [가정] [읽기] 출처 태그. 검증 단계에서는 원문을 직접 연 문서만 근거로 사용하고, 못 연 문서는 “제목만 확인”으로 표시</li><li>단계마다 제가 결과를 보고 다음 범위를 정함. 모든 에이전트에 같은 출력 양식을 줘 통합 비용 절감</li><li>아이디어 발산에만 상위 모델, 검색·계산·정리는 기본 모델. 중간 산출물은 문서로 저장해 새 대화에서 이어감</li></ul>
+  <h4>결과</h4>
+  <p>아이디어 56개를 중복 통합 28개, 후보 8개로 좁혔습니다. 시뮬레이터는 데이터시트 광속 36.0lm 대비 36.16lm, 전류-광속 곡선 오차 1.2%로 보정했습니다. 반사율 개선만으로 +10%는 물리적으로 어렵다는 한계를 먼저 정량화해 팀이 엉뚱한 방향에 시간을 쓰지 않게 했습니다. AI가 창의적이라 한 아이디어 상당수가 이미 특허였고, 생성과 검증은 분리하고 검증은 외부 출처로 해야 한다는 걸 배웠습니다.</p>
+</template>
+<template id="t-dsp">
+  <h4 style="margin-top:0">Audio Noise Reduction (2026, 구현 중)</h4>
+  <p>FFT 기반 스펙트로그램 분석과 Spectral Subtraction(Boll, 1979)으로 노이즈를 제거하는 파이프라인을 NumPy, SciPy, librosa로 만들고 있습니다. 완성 후 GitHub 공개와 Streamlit 웹 데모를 계획하고 있습니다.</p>
+  <h4>Op-amp 설계, 패치 안테나 설계 (2024 ~ 2025)</h4>
+  <p>PSpice 회로 시뮬레이션과 CST Studio Suite 패치 안테나 설계로 게인, 크기, 대역폭의 트레이드오프를 분석했습니다(정보시스템설계). 정합, 이득, 효율은 양호했고 대역폭이 약점이었습니다.</p>
+</template>
+<template id="t-club">
+  <p class="sum">곡 작업은 장비와 공간 비용 때문에 문턱이 높았습니다. 부원마다 비싼 작업실을 따로 예약해야 했고, 그러지 못한 부원은 작업 자체를 못 했습니다.</p>
+  <h4>작업실을 공동으로 바꿨습니다</h4>
+  <p>학교 근처 작업실을 계약해 부원 모두가 함께 쓰게 했습니다. 동아리에서 나오는 곡이 1년에 수십 곡 수준에서 수백 곡 수준으로 늘었고, 진입 장벽이 낮아지면서 부원 수도 50명 안팎에서 2배 이상이 됐습니다. 그 사이 수십 회의 공연 기획과 예산 관리, 대학 연합 동아리 교류를 맡았습니다.</p>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+  const root=document.documentElement;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS='http://www.w3.org/2000/svg';
+  const I='#000',B='var(--band)',S='#fff';
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  let seen=false;try{seen=sessionStorage.getItem('ksm-intro')==='1'}catch(e){}
+  const useIntro=!!window.gsap&&!reduce&&!seen;
+  if(useIntro)$('#intro').classList.add('on');
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+  /* ---------- data ---------- */
+  const P=[
+    {k:'receipt',w:'RECEIPT',t:'오늘의 영수증',m:'2026.07 · 개인 프로젝트, 기획부터 출시까지',s:'React, TypeScript, Vite, Supabase, Gemini API',o:'하루를 줄글로 쓰면 AI가 시급 10,320원 기준 기회비용으로 감성적인 영수증으로 정산해 주는 앱.\n앱인토스 출시.\n출시 뒤 장애 대응과 피드백 반영까지.',f:[['7일','기획에서 출시까지'],['3회','재시도 후 보조 모델 전환'],['5개','동시 가입 랭킹방']],l:['토스에서 열기','https://tossminiapp.com/d/today-receipt/launch?referrer=appsintoss.common_module_share'],y:'2026.07'},
+    {k:'pipeline',w:'VERIFY',t:'LLM 원고 생성·검증 파이프라인',m:'2026.09부터 · 개인, CLI 도구',s:'Python 3.10, google-genai, pydantic, httpx',o:'프롬프트로는 할루시네이션이 잡히지 않아 검증을 코드로 분리.\n규칙 검수와 2차 LLM 팩트체크를 통과해야 저장.',f:[['2단계','에러와 경고 검수'],['3회','피드백 붙여 재생성'],['2건','selftest로 찾은 버그']],y:'2026.09–'},
+    {k:'signal',w:'SIGNAL',t:'Signal Catch',m:'2026 1학기 · 캡스톤디자인, 3인 팀',s:'Python, FastAPI, OpenAI, Whisper, OpenCV, MediaPipe',o:'AI 비대면 면접 연습 시스템.\n음성 전달 습관과 시각 비언어 분석.\n인상이 아닌 숫자로 피드백하게.',f:[['33%','팀 내 기여도'],['3초','캘리브레이션'],['<1%','30fps 프레임 드롭'],['2.5초','질문 생성 평균 이내']],l:['GitHub','https://github.com/tmdals9027/Capstone'],y:'2026.1학기'},
+    {k:'inventory',w:'STOCK',t:'재고관리 프로그램',m:'2026.06–09 · 외주 독점계약, 단독',s:'Python, Streamlit(데스크톱 앱), SQLite',o:'방향제 유통사의 엑셀·수기 재고 관리를 프로그램 하나로.',f:[['50+','매출처'],['5개','ERP 벤치마크 추가 기능'],['일치','실제 수출 주문 금액 대조']],y:'2026.06–09'},
+    {k:'mcp',w:'MCP',t:'MCP 투자 관리 시스템',m:'2026 · 개인',s:'Python, MCP Python SDK(stdio), yfinance, Streamlit, Plotly',o:'보유 종목을 조회하고 RSI·이동평균을 보는 개인 MCP 서버.',f:[['6개','MCP tool'],['0','자동매매 기능'],['일치','증권사 앱 손익률 대조']],y:'2026'},
+    {k:'led',w:'LUMEN',t:'LED R&D 에이전트 워크플로',m:'2026.11부터 진행 중 · PBL 팀 과제',s:'Claude 에이전트 환경, 병렬 서브에이전트, 시뮬레이션',o:'반도체 LED 효율 10% 개선을 위한 에이전트 활용.',f:[['56→8','아이디어에서 후보로'],['1.2%','시뮬레이터 곡선 오차'],['8개','병렬 서브에이전트']],y:'2026.11–'},
+    {k:'dsp',w:'SIGNALS',t:'신호처리와 회로, 안테나',m:'2024–2026 · 개인 프로젝트, 수업 과제',s:'NumPy, SciPy, librosa, PSpice, Ableton, CST Studio Suite',o:'Spectral Subtraction으로 노이즈를 걷어내는 파이프라인 구현 중.\nPSpice와 Ableton으로 Op-amp 설계, CST Studio Suite로 패치 안테나 설계.',f:[['FFT','스펙트로그램 분석'],['1979','Boll의 방법 구현']],y:'2024–26'},
+    {k:'club',w:'SOUL',t:'음악중앙동아리 회장',m:'2025 · 부원 50명 안팎에서 시작',s:'조직 운영, 공연 기획, 예산 관리, 대학 연합 교류',o:'',f:[['수백 곡','연간 곡 수, 수십 곡에서'],['2배+','부원 수']],y:'2025'}
+  ];
+
+  /* ---------- artworks ---------- */
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const art={
+    receipt(){
+      const items=[['기상 07:10','+3,440'],['전공 공부 3h','+30,960'],['헬스 1h','+10,320'],['유튜브 2h','−20,640'],['배달 야식','−18,000']];
+      let zig='';for(let x=280;x>120;x-=10)zig+=`L${x-5} 262L${x-10} 254`;
+      return `<g transform="rotate(-4 200 150)"><path d="M120 22H280V254${zig}Z" fill="${S}" stroke="${I}" stroke-width="1.5"/>
+      <text x="200" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="${I}">오늘의 영수증</text>
+      <text x="200" y="66" text-anchor="middle" font-size="9" fill="#555">시급 10,320원 기준</text>
+      <line x1="132" y1="76" x2="268" y2="76" stroke="${I}" stroke-dasharray="3 3"/>
+      ${items.map((r,i)=>`<text x="134" y="${96+i*20}" font-size="10" fill="${I}">${r[0]}</text><text x="266" y="${96+i*20}" font-size="10" text-anchor="end" fill="${I}">${r[1]}</text>`).join('')}
+      <line x1="132" y1="196" x2="268" y2="196" stroke="${I}" stroke-dasharray="3 3"/>
+      <rect x="132" y="204" width="136" height="24" fill="${B}"/>
+      <text x="138" y="220" font-size="11" font-weight="700" fill="${I}">합계</text><text x="262" y="220" font-size="11" font-weight="700" text-anchor="end" fill="${I}">+6,080</text>
+      <g fill="${I}">${Array.from({length:30},(_,i)=>`<rect x="${136+i*4.3}" y="236" width="${i%3?1.4:2.6}" height="12"/>`).join('')}</g></g>`;
+    },
+    pipeline(){
+      const n=['원본','프롬프트','Gemini','정리','규칙 검수','팩트체크','저장'];
+      const x=i=>40+i*53;
+      return `<path d="M${x(5)} 132C${x(5)} 210,${x(2)} 210,${x(2)} 132" fill="none" stroke="${I}" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path d="M${x(2)-6} 140L${x(2)} 130L${x(2)+6} 140" fill="none" stroke="${I}" stroke-width="1.5"/>
+      <text x="${(x(2)+x(5))/2}" y="216" text-anchor="middle" font-size="12" fill="${I}">에러면 재생성, 최대 3회</text>
+      <line x1="${x(0)}" y1="120" x2="${x(6)}" y2="120" stroke="${I}" stroke-width="1.5"/>
+      ${n.map((t,i)=>`<circle cx="${x(i)}" cy="120" r="${i===4||i===5?16:11}" fill="${i===4||i===5?B:S}" stroke="${I}" stroke-width="1.5"/><text x="${x(i)}" y="${i%2?78:97}" text-anchor="middle" font-size="11" fill="${I}">${t}</text>`).join('')}
+      <text x="${x(6)}" y="124" text-anchor="middle" font-size="10" fill="${I}">✓</text>`;
+    },
+    signal(){
+      seed=11;let d='';
+      for(let r=0;r<5;r++){const rx=78-r*13,ry=98-r*16,k=26-r*4;for(let j=0;j<k;j++){const a=j/k*Math.PI*2;d+=`<circle cx="${(140+Math.cos(a)*rx).toFixed(1)}" cy="${(128+Math.sin(a)*ry).toFixed(1)}" r="1.6"/>`}}
+      const eye=(cx)=>`<ellipse cx="${cx}" cy="112" rx="15" ry="7" fill="none" stroke="${I}" stroke-width="1.2"/><circle cx="${cx+2}" cy="112" r="4.5" fill="${B}" stroke="${I}"/>`;
+      let w='';for(let i=0;i<46;i++){const h=6+Math.abs(Math.sin(i*.45))*38*rnd()+(i>16&&i<30?20:0);w+=`<rect x="${238+i*3.4}" y="${150-h/2}" width="2" height="${h.toFixed(1)}" fill="${i>16&&i<30?I:'#888'}"/>`}
+      return `<g fill="${I}">${d}</g>${eye(112)}${eye(168)}<path d="M118 172Q140 186 162 172" fill="none" stroke="${I}" stroke-width="1.5"/>
+      <rect x="232" y="72" width="164" height="156" fill="none" stroke="${I}"/>${w}
+      <text x="240" y="90" font-size="11" fill="${I}">발화 속도 · 침묵</text><text x="240" y="220" font-size="11" fill="${I}">“음” 3회</text>`;
+    },
+    inventory(){
+      const box=(x,y,top)=>`<g transform="translate(${x} ${y})"><path d="M0 0L34 -18L68 0L34 18Z" fill="${top?B:S}" stroke="${I}" stroke-width="1.3"/><path d="M0 0V38L34 56V18Z" fill="${S}" stroke="${I}" stroke-width="1.3"/><path d="M68 0V38L34 56V18Z" fill="#d9d7d0" stroke="${I}" stroke-width="1.3"/></g>`;
+      const pos=[[70,170,0],[138,170,0],[104,188,0],[104,134,1],[70,132,0],[138,132,1],[104,96,1]];
+      return pos.sort((a,b)=>a[1]-b[1]).map(p=>box(p[0],p[1],p[2])).join('')+
+      `<g transform="translate(262 70)"><text x="0" y="0" font-size="11" fill="${I}">재고 현황</text>
+      ${[['라벤더',.82],['시트러스',.46],['우디',.18]].map((r,i)=>`<text x="0" y="${30+i*44}" font-size="11" fill="${I}">${r[0]}</text><rect x="0" y="${38+i*44}" width="110" height="10" fill="none" stroke="${I}"/><rect x="0" y="${38+i*44}" width="${110*r[1]}" height="10" fill="${r[1]<.3?B:I}"/><line x1="33" y1="${34+i*44}" x2="33" y2="${52+i*44}" stroke="${I}" stroke-dasharray="2 2"/>`).join('')}</g>`;
+    },
+    mcp(){
+      seed=5;let p=150,c='',m=[];const N=22,w=14;
+      for(let i=0;i<N;i++){const o=p,cl=o+(rnd()-.47)*26,hi=Math.min(o,cl)-rnd()*12,lo=Math.max(o,cl)+rnd()*12,x=34+i*w;
+        c+=`<line x1="${x}" y1="${hi.toFixed(1)}" x2="${x}" y2="${lo.toFixed(1)}" stroke="${I}"/><rect x="${x-4}" y="${Math.min(o,cl).toFixed(1)}" width="8" height="${Math.max(2,Math.abs(cl-o)).toFixed(1)}" fill="${cl<o?S:B}" stroke="${I}"/>`;p=cl;m.push([x,cl])}
+      const ma=m.map((v,i)=>{const s=m.slice(Math.max(0,i-4),i+1);return [v[0],s.reduce((a,b)=>a+b[1],0)/s.length]});
+      return `<line x1="24" y1="236" x2="376" y2="236" stroke="${I}"/>${c}<polyline points="${ma.map(v=>v[0]+','+v[1].toFixed(1)).join(' ')}" fill="none" stroke="${I}" stroke-width="2"/>
+      <rect x="250" y="40" width="126" height="54" fill="${S}" stroke="${I}"/><text x="260" y="60" font-size="11" fill="${I}">briefing()</text><text x="260" y="80" font-size="10" fill="#555">RSI(14) · MA200 · D-day</text>`;
+    },
+    led(){
+      let rays='';for(let i=0;i<9;i++){const a=(-160+i*17.5)*Math.PI/180;rays+=`<line x1="${110+Math.cos(a)*58}" y1="${170+Math.sin(a)*58}" x2="${110+Math.cos(a)*(i%2?96:110)}" y2="${170+Math.sin(a)*(i%2?96:110)}" stroke="${I}" stroke-width="1.3"/>`}
+      const f=[[56,1],[28,.5],[8,.143],[1,.04]];
+      return `${rays}<rect x="62" y="170" width="96" height="58" fill="${S}" stroke="${I}" stroke-width="1.5"/><path d="M76 170A34 34 0 0 1 144 170" fill="${B}" stroke="${I}" stroke-width="1.5"/><rect x="62" y="228" width="96" height="8" fill="${I}"/><text x="110" y="256" text-anchor="middle" font-size="11" fill="${I}">3030 패키지</text>
+      ${f.map((r,i)=>`<rect x="${210}" y="${76+i*42}" width="${Math.max(3,170*r[1])}" height="26" fill="${i===3?I:B}" stroke="${I}"/><text x="${216+Math.max(3,170*r[1])}" y="${94+i*42}" font-size="12" fill="${I}">${r[0]}</text>`).join('')}
+      <text x="210" y="60" font-size="11" fill="${I}">아이디어 → 미발견</text>`;
+    },
+    dsp(){
+      seed=3;let g='';const C=30,R=14,cw=11.5,ch=12;
+      for(let i=0;i<C;i++)for(let j=0;j<R;j++){const harm=j===10||j===7||j===4;const clean=i>=C/2;let v=harm?.75+rnd()*.25:(clean?rnd()*.08:rnd()*.55);if(v<.06)continue;
+        g+=`<rect x="${28+i*cw}" y="${48+j*ch}" width="${cw-1.5}" height="${ch-1.5}" fill="${harm&&clean?B:I}" opacity="${harm&&clean?1:v.toFixed(2)}"/>`}
+      return `${g}<line x1="${28+C/2*cw-1}" y1="40" x2="${28+C/2*cw-1}" y2="226" stroke="${I}" stroke-width="2"/><text x="40" y="250" font-size="11" fill="${I}">원본 + 노이즈</text><text x="${36+C/2*cw}" y="250" font-size="11" fill="${I}">Spectral Subtraction 후</text>`;
+    },
+    club(){
+      let gr='';for(let r=104;r>40;r-=5)gr+=`<circle cx="170" cy="150" r="${r}" fill="none" stroke="#444" stroke-width=".6"/>`;
+      return `<circle cx="170" cy="150" r="110" fill="${I}"/>${gr}<circle cx="170" cy="150" r="38" fill="${B}"/><circle cx="170" cy="150" r="4" fill="${I}"/><text x="170" y="142" text-anchor="middle" font-size="9" fill="${I}">Chandelier</text><text x="170" y="164" text-anchor="middle" font-size="8" fill="${I}">권승민</text>
+      <path d="M330 40V60L250 186" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round"/><rect x="238" y="180" width="22" height="12" transform="rotate(-58 249 186)" fill="${I}"/><circle cx="330" cy="40" r="12" fill="${S}" stroke="${I}" stroke-width="2"/>`;
+    }
+  };
+
+  const draw=k=>`<rect width="400" height="300" fill="#ecebe6"/>`+art[k]();
+
+  /* ---------- stretched grotesque name ---------- */
+  const CAP=.715;
+  function stretchWord(svg,lines,{stretch=2.3,crop=.16,gap=.06,width=1000,tr=-.045}={}){
+    const g=document.createElementNS(NS,'g');svg.replaceChildren(g);
+    const fs=100,rows=[];
+    for(const word of lines){const row=document.createElementNS(NS,'g');g.appendChild(row);let x=0;const ls=[];
+      for(const ch of word){const t=document.createElementNS(NS,'text');t.textContent=ch;t.setAttribute('font-size',fs);t.setAttribute('x',x);t.setAttribute('y',0);row.appendChild(t);x+=t.getComputedTextLength()+fs*tr;ls.push(t)}
+      rows.push({row,w:x-fs*tr,ls})}
+    let y=0;const letters=[];
+    rows.forEach((r,i)=>{const k=width/r.w,h=fs*CAP*k*stretch;y+=h;r.row.setAttribute('transform',`translate(0 ${y.toFixed(2)}) scale(${k.toFixed(4)} ${(k*stretch).toFixed(4)})`);if(i<rows.length-1)y+=h*gap;letters.push(...r.ls)});
+    svg.setAttribute('viewBox',`0 0 ${width} ${(y*(1-crop/rows.length)).toFixed(1)}`);
+    return letters;
+  }
+  const narrow=()=>innerWidth<700;
+  let topLetters=[],endLetters=[];
+  const buildNames=()=>{
+    topLetters=stretchWord($('#nmTop'),narrow()?['KWON','SEUNGMIN']:['KWONSEUNGMIN'],{stretch:narrow()?1.45:2.1,crop:.16});
+    endLetters=stretchWord($('#nmEnd'),narrow()?['KWON','SEUNGMIN']:['KWONSEUNGMIN'],{stretch:narrow()?1.45:2.1,crop:.1});
+  };
+
+  /* ---------- small stretched words for panels and numbers ---------- */
+  function stretchSmall(word,stretch=1.9){
+    const s=document.createElementNS(NS,'svg');const t=document.createElementNS(NS,'text');
+    s.classList.add('nm');s.style.overflow='visible';t.textContent=word;t.setAttribute('font-size',100);t.setAttribute('y',0);s.appendChild(t);return {s,t,stretch};
+  }
+  const fitSmall=({s,t,stretch})=>{const w=t.getComputedTextLength();const h=100*CAP*stretch;t.setAttribute('transform',`translate(0 ${h}) scale(1 ${stretch})`);s.setAttribute('viewBox',`0 0 ${w.toFixed(1)} ${h.toFixed(1)}`)};
+
+  /* ---------- render panels, rows, numbers, marquee ---------- */
+  const track=$('#track');const smalls=[];
+  track.innerHTML=P.map((p,i)=>`<article class="panel" data-k="${p.k}">
+    <div class="pa" data-cur="열기"><span class="pnum lt">${i+1} / ${P.length}</span><svg viewBox="0 0 400 300" role="img" aria-label="${esc(p.t)} 그림">${draw(p.k)}</svg></div>
+    <div class="pt"><span class="pk" data-w="${p.w}"></span><h3>${esc(p.t)}</h3><p class="pm">${esc(p.m)}<br>${esc(p.s)}</p>${p.o?`<p class="po">${esc(p.o).replace(/\n/g,'<br>')}</p>`:''}
+    <button class="pb" type="button" data-open="${p.k}">전체 과정 보기 <i>+</i></button>${p.l?`<a class="plink" href="${p.l[1]}">${esc(p.l[0])} ↗</a>`:''}</div></article>`).join('');
+  for(const el of $$('.pk')){const o=stretchSmall(el.dataset.w,2);el.appendChild(o.s);smalls.push(o)}
+  $('#rows').innerHTML=P.map(p=>`<button class="row" type="button" data-open="${p.k}" data-cur="보기"><b>${esc(p.t)}</b><span>${esc(p.o.split('\n')[0])}</span><em>${p.y}</em></button>`).join('');
+
+  const stack=['Python','React','TypeScript','Supabase','Gemini','Whisper','MediaPipe','OpenCV','FastAPI','MCP','Streamlit','SQLite','librosa','PSpice','CST'];
+  const half=stack.map(w=>`<span>${w}</span>`).join('');
+  $('#mq1').innerHTML=half+half;
+  $('#mq2').innerHTML=[...stack].reverse().map(w=>`<span>${w}</span>`).join('').repeat(2);
+
+  /* vinyl */
+  {let gr='';for(let r=186;r>70;r-=6)gr+=`<circle cx="200" cy="200" r="${r}" fill="none" stroke="#3a3a3a" stroke-width=".7"/>`;
+   $('#vinyl').innerHTML=`<g id="disc"><circle cx="200" cy="200" r="196" fill="#000"/>${gr}<path d="M200 20A180 180 0 0 1 380 200" fill="none" stroke="#555" stroke-width="10" opacity=".35"/><circle cx="200" cy="200" r="64" fill="var(--band)"/><text x="200" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#000">Chandelier</text><text x="200" y="214" text-anchor="middle" font-size="11" fill="#000">권승민 · 2026</text><circle cx="200" cy="200" r="5" fill="#000"/></g>`}
+
+  /* clock */
+  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false});
+  const tick=()=>{$('#clk').textContent=fmt.format(new Date())};tick();setInterval(tick,15000);
+
+  /* ---------- dialog ---------- */
+  const dlg=$('#dlg');let lenis=null;
+  const openP=k=>{const i=P.findIndex(p=>p.k===k);if(i<0)return;const p=P[i];
+    $('#dcount').textContent=`${i+1} / ${P.length}`;$('#dtitle').textContent=p.t;$('#dmeta').textContent=p.m;$('#dstack').textContent=p.s;
+    $('#dlink').innerHTML=p.l?`<a href="${p.l[1]}" style="color:var(--ink)">${esc(p.l[0])} ↗</a>`:'';
+    $('#dart').innerHTML=`<svg viewBox="0 0 400 300" role="img" aria-label="${esc(p.t)} 그림">${draw(k)}</svg>`;
+    $('#dbody').replaceChildren($('#t-'+k).content.cloneNode(true));
+    dlg.showModal();dlg.scrollTop=0;lenis&&lenis.stop();
+    if(window.gsap&&!reduce){gsap.fromTo(dlg,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:.8,ease:'expo.out'});gsap.from('#dbody>*',{y:24,opacity:0,duration:.7,stagger:.04,delay:.25,ease:'power3.out'})}
+  };
+  const closeP=()=>{const done=()=>{dlg.close();lenis&&lenis.start()};if(window.gsap&&!reduce)gsap.to(dlg,{clipPath:'inset(0 0 100% 0)',duration:.55,ease:'expo.in',onComplete:done});else done()};
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();openP(b.dataset.open)}
+    const a=e.target.closest('.pa');if(a&&!dlg.open){openP(a.closest('.panel').dataset.k)}});
+  $('#dclose').addEventListener('click',closeP);
+  dlg.addEventListener('cancel',e=>{e.preventDefault();closeP()});
+
+  /* copy */
+  $('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('tmdals9027@naver.com');e.target.textContent='복사됨'}catch(err){e.target.textContent='직접 복사해 주세요'}setTimeout(()=>{e.target.textContent='주소 복사'},2000)});
+
+  /* cursor */
+  const cur=$('#cur');
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    let cx=0,cy=0,tx=0,ty=0;
+    addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.add('on');const h=e.target.closest('[data-cur]');cur.classList.toggle('big',!!h);cur.textContent=h?h.dataset.cur:''});
+    document.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+    const loop=()=>{cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};loop();
+  }
+
+  /* portrait: colour opens from where the pointer enters */
+  const me=$('.me');me.addEventListener('pointermove',e=>{const r=me.getBoundingClientRect();me.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');me.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+
+  /* creed: tap to translate on touch screens */
+  $('#cw').addEventListener('click',()=>{if(!matchMedia('(hover:hover)').matches)$('#cw').classList.toggle('t')});
+
+  /* creed words */
+  const ct=$('#creedText');ct.innerHTML=ct.textContent.split(' ').map(w=>`<span class="w">${esc(w)} </span>`).join('');
+
+  /* ---------- motion ---------- */
+  const bar=$('#bar');let shown=false;const showBar=()=>{if(!shown){shown=true;bar.classList.add('on')}};
+  const start=()=>{
+    buildNames();smalls.forEach(fitSmall);
+    if(!window.gsap||reduce){showBar();return}
+    gsap.registerPlugin(ScrollTrigger);
+    if(window.Lenis){lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+      document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1){const t=$(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:a.getAttribute('href')==='#top'?0:-10,duration:1.4})}}})}
+
+    /* opening */
+    const intro=gsap.timeline({paused:true});
+    intro.from(topLetters,{y:90,duration:1.3,ease:'expo.out',stagger:.045})
+         .from('.htop>*',{y:-10,opacity:0,duration:.8,ease:'power3.out',stagger:.08},'-=.9')
+         .from('.hq,.hs',{opacity:0,y:18,duration:.9,ease:'power3.out',stagger:.12},'-=.6');
+    if(useIntro){
+      gsap.set(topLetters,{y:90});
+      const c={v:0};const lt=gsap.timeline();
+      lt.to(c,{v:100,duration:1.5,ease:'power2.inOut',onUpdate:()=>{$('#icount').textContent=String(Math.round(c.v)).padStart(3,'0')}})
+        .to('#ibar',{scaleX:1,duration:1.5,ease:'power2.inOut'},0)
+        .to('#icount',{yPercent:-110,duration:.6,ease:'expo.in'},'+=.1')
+        .to('#intro',{yPercent:-100,duration:1,ease:'expo.inOut'},'-=.15')
+        .add(()=>{gsap.set(topLetters,{clearProps:'transform'});intro.play()},'-=.55')
+        .add(()=>{$('#intro').classList.remove('on');try{sessionStorage.setItem('ksm-intro','1')}catch(e){}});
+      $('#intro').addEventListener('click',()=>lt.progress(1));
+    }else intro.play();
+    gsap.to('#nmTop',{yPercent:30,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
+    gsap.to('.hero .hgrid',{opacity:0,y:-60,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'55% top',scrub:true}});
+
+    /* signature */
+    const lead=$('#lead'),sigr=$('#sigr'),L=lead.getTotalLength();
+    gsap.set(lead,{strokeDasharray:L,strokeDashoffset:L});gsap.set(sigr,{attr:{width:0}});
+    gsap.set('.who>*',{opacity:0,y:14});
+    const st=gsap.timeline({paused:true});
+    st.to(lead,{strokeDashoffset:0,duration:.3,ease:'power1.in'}).to(sigr,{attr:{width:1660},duration:1.3,ease:'power1.inOut'}).to('.who>*',{opacity:1,y:0,duration:.6,stagger:.08,ease:'power3.out'},'-=.4').call(()=>setTimeout(showBar,1000));
+    ScrollTrigger.create({trigger:'#sign',start:'top 70%',once:true,onEnter:()=>st.play()});
+    ScrollTrigger.create({trigger:'#sign',start:'bottom top',onEnter:showBar});
+
+    /* creed: words light up as you read */
+    gsap.fromTo('#creedText .w',{opacity:.12},{opacity:1,ease:'none',stagger:.1,scrollTrigger:{trigger:'#creed',start:'top 70%',end:'bottom 60%',scrub:true}});
+
+    /* portrait reveal */
+    gsap.fromTo('.me .bw',{clipPath:'inset(100% 0 0 0)',scale:1.25},{clipPath:'inset(0% 0 0 0)',scale:1,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.me',start:'top 80%'}});
+
+    /* index rows */
+    gsap.from('.idx dl>*,.row',{y:22,opacity:0,duration:.8,ease:'power3.out',stagger:.03,scrollTrigger:{trigger:'#about',start:'top 70%'}});
+
+    /* horizontal work */
+    const mm=gsap.matchMedia();
+    mm.add('(min-width: 900px)',()=>{
+      $('#work').classList.add('h');ScrollTrigger.refresh();
+      const dist=()=>track.scrollWidth-innerWidth;
+      const tw=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#work',pin:true,scrub:1,end:()=>'+='+dist(),invalidateOnRefresh:true,onUpdate:s=>gsap.set('#progi',{scaleX:s.progress})}});
+      const panels=$$('.panel');
+      const wc=$('#wcount');
+      ScrollTrigger.create({trigger:'#work',start:'top top',end:()=>'+='+dist(),onUpdate:s=>{wc.textContent=`${Math.min(panels.length,Math.floor(s.progress*panels.length)+1)} / ${panels.length}`},onLeaveBack:()=>{wc.textContent='8 projects'}});
+      panels.forEach((p,i)=>{
+        if(i)gsap.fromTo(p,{scale:.82,opacity:.25,rotate:1.5},{scale:1,opacity:1,rotate:0,ease:'none',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left right',end:'left 25%',scrub:true}});
+        gsap.to(p,{scale:.9,opacity:.2,ease:'none',immediateRender:false,scrollTrigger:{trigger:p,containerAnimation:tw,start:'right 55%',end:'right left',scrub:true}});
+        gsap.fromTo(p.querySelector('.pk svg'),{xPercent:40},{xPercent:-10,ease:'none',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
+        gsap.fromTo(p.querySelector('.pa'),{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',ease:'power2.out',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left 95%',end:'left 45%',scrub:true}});
+        gsap.from(p.querySelector('.pa svg'),{scale:1.25,ease:'none',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
+        gsap.from(p.querySelectorAll('.pt>*'),{x:80,opacity:0,stagger:.06,ease:'power2.out',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left 80%',end:'left 35%',scrub:true}});
+      });
+      return ()=>{$('#work').classList.remove('h');gsap.set(track,{x:0})};
+    });
+    mm.add('(max-width: 899px)',()=>{
+      $$('.panel').forEach(p=>{gsap.from(p.querySelector('.pa'),{clipPath:'inset(0 0 100% 0)',duration:1.1,ease:'expo.out',scrollTrigger:{trigger:p,start:'top 82%'}});gsap.from(p.querySelectorAll('.pt>*'),{y:26,opacity:0,duration:.8,stagger:.06,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 70%'}})});
+    });
+
+    /* marquee follows scroll speed */
+    const m1=gsap.to('#mq1',{xPercent:-50,repeat:-1,duration:38,ease:'none'});
+    const m2=gsap.fromTo('#mq2',{xPercent:-50},{xPercent:0,repeat:-1,duration:44,ease:'none'});
+    let vt;ScrollTrigger.create({trigger:'.mq',start:'top bottom',end:'bottom top',onUpdate:s=>{const v=gsap.utils.clamp(-6,6,s.getVelocity()/300);const f=1+Math.abs(v);m1.timeScale(f);m2.timeScale(f);gsap.to('.mrow',{skewX:-v*1.5,duration:.3,overwrite:true});clearTimeout(vt);vt=setTimeout(()=>{gsap.to([m1,m2],{timeScale:1,duration:.8});gsap.to('.mrow',{skewX:0,duration:.6})},120)}});
+
+    /* vinyl spins with scroll */
+    gsap.to('#disc',{rotation:540,svgOrigin:'200 200',ease:'none',scrollTrigger:{trigger:'#music',start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.from('#music h2,#music p',{y:30,opacity:0,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'#music',start:'top 65%'}});
+
+    /* closing name */
+    gsap.from(endLetters,{y:95,duration:1.2,ease:'expo.out',stagger:.04,scrollTrigger:{trigger:'#nmEnd',start:'top 95%'}});
+    gsap.from('.end h2',{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#contact',start:'top 70%'}});
+
+    let wasNarrow=narrow();
+    addEventListener('resize',()=>{if(narrow()!==wasNarrow){wasNarrow=narrow();buildNames();ScrollTrigger.refresh()}});
+  };
+  const ready=document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+  buildNames();smalls.forEach(fitSmall);
+  ready.then(start);
+}
+</script>
+</body>
+</html>
